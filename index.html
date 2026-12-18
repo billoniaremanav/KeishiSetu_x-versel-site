@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#14532d" />
+  <meta name="description" content="KrishiSetu — multilingual Gujarati farming guide for weather, crop planning, APMC mandi prices, schemes, and agricultural advice." />
+  <meta name="color-scheme" content="light" />
+  <title>KrishiSetu – કૃષિ સેતુ – कृषि सेतु</title>
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green-main: #166534;
+      --green-light: #dcfce7;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --red-bg: #fee2e2;
+      --red-text: #991b1b;
+      --purple-bg: #f3e8ff;
+      --purple-border: #7e22ce;
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 86px; line-height: 1.5; }
+
+    header {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { font-size: 28px; background: rgba(255,255,255,0.15); padding: 6px 10px; border-radius: 12px; }
+    .brand h1 { font-size: 1.3rem; font-weight: 800; }
+    .brand p { font-size: 0.78rem; opacity: 0.9; }
+
+    .lang-switch { display: flex; gap: 6px; background: rgba(0,0,0,0.25); padding: 4px; border-radius: 999px; }
+    .lang-btn {
+      border: none; background: transparent; color: #fff; padding: 6px 12px;
+      border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--amber); color: #111827; }
+
+    .helpline {
+      display: block; background: var(--amber); color: #111827; text-align: center;
+      padding: 8px 12px; font-weight: 800; font-size: 0.92rem; text-decoration: none;
+    }
+
+    .desktop-nav {
+      display: none; background: #fff; border-bottom: 1px solid var(--border);
+      padding: 8px 16px; gap: 10px; justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none !important; }
+      body { padding-bottom: 24px; }
+    }
+
+    .nav-tab {
+      border: 2px solid transparent; background: #f1f5f9; color: var(--text);
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
+    }
+    .nav-tab.active { background: var(--green-main); color: #fff; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 2px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px; z-index: 100;
+    }
+    .b-tab {
+      border: none; background: transparent; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 0.75rem; font-weight: 700;
+      color: var(--muted); padding: 4px 2px; cursor: pointer;
+    }
+    .b-tab span.ico { font-size: 1.35rem; }
+    .b-tab.active { color: var(--green-main); }
+
+    .container { max-width: 940px; margin: 0 auto; padding: 14px; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      margin-bottom: 14px; border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 10px; color: var(--green-dark); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .btn-listen { background: var(--amber); color: #111827; }
+    .btn-stop { background: #e2e8f0; color: #0f172a; }
+    .btn-green { background: var(--green-main); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.2); color: #fff; }
+
+    .weather-card {
+      background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+      color: #fff; border: none;
+    }
+    .weather-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .temp-big { font-size: 2.6rem; font-weight: 900; }
+    .live-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; background: rgba(255,255,255,0.2); margin-top: 4px;
+    }
+    .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .w-box { background: rgba(255,255,255,0.14); padding: 10px; border-radius: 12px; text-align: center; }
+    .w-box strong { display: block; font-size: 1.05rem; }
+    .w-box span { font-size: 0.78rem; opacity: 0.9; }
+
+    .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 2px solid var(--border);
+      background: #fff; font-weight: 700; font-size: 0.9rem; white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--green-main); color: #fff; border-color: var(--green-main); }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quick-tile {
+      background: #fff; border: 2px solid var(--border); border-radius: 16px;
+      padding: 16px 12px; text-align: center; cursor: pointer; font-weight: 800; font-size: 1rem;
+    }
+    .quick-tile .q-ico { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .quick-tile:hover { border-color: var(--green-main); background: var(--green-light); }
+
+    .alert-box { padding: 12px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; }
+    .alert-green { background: var(--green-light); color: var(--green-dark); }
+    .alert-yellow { background: var(--amber-bg); color: #92400e; }
+    .alert-red { background: var(--red-bg); color: var(--red-text); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    label.field-lbl { display: block; font-weight: 800; font-size: 0.9rem; margin-bottom: 4px; color: var(--green-dark); }
+    select, input[type="number"], input[type="text"] {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 2px solid var(--border);
+      font-size: 1rem; font-weight: 600; background: #fff;
+    }
+    .area-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+
+    .plan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 640px) { .plan-grid { grid-template-columns: repeat(2, 1fr); } }
+    .info-block {
+      background: #f8fafc; border-left: 5px solid var(--green-main);
+      padding: 12px; border-radius: 12px;
+    }
+    .info-block.pest { border-left-color: #dc2626; background: #fef2f2; }
+    .info-block.disease { border-left-color: var(--purple-border); background: var(--purple-bg); }
+    .info-block.chem-harm { border-left-color: #b91c1c; background: #fff1f2; }
+    .info-block.fert { border-left-color: #d97706; background: #fffbeb; }
+    .info-block.water { border-left-color: #0284c7; background: #f0f9ff; }
+    .info-block.full-span { grid-column: 1 / -1; }
+    .info-block h4 { font-size: 0.98rem; margin-bottom: 6px; color: #0f172a; }
+    .info-block p, .info-block li { font-size: 0.9rem; color: #334155; }
+    .info-block ul { padding-left: 18px; }
+
+    .mandi-card { border: 2px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: #fff; }
+    .mandi-card.best { border-color: #16a34a; background: #f0fdf4; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 800; }
+    .badge-live { background: #dc2626; color: #fff; }
+    .badge-closed { background: #64748b; color: #fff; }
+    .badge-best { background: #16a34a; color: #fff; }
+    .price-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; text-align: center; }
+    .p-cell { background: #f1f5f9; padding: 8px; border-radius: 10px; }
+    .p-cell strong { display: block; font-size: 1.05rem; color: var(--green-dark); }
+
+    .chat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 12px; }
+    .voice-status { font-size: 0.85rem; color: var(--green-main); font-weight: 700; margin-top: 6px; min-height: 1.2em; }
+
+    button, a, select, input { -webkit-tap-highlight-color: transparent; }
+    button, a { transition: transform 120ms ease, filter 120ms ease, background-color 120ms ease; }
+    button:hover, a.btn:hover { filter: brightness(0.97); }
+    button:active, a.btn:active { transform: translateY(1px); }
+    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid #fbbf24;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 639px) {
+      header { padding: 10px 12px; }
+      .header-top { align-items: center; }
+      .brand h1 { font-size: 1.12rem; }
+      .brand p { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lang-switch { margin-left: auto; }
+      .lang-btn { padding: 6px 8px; font-size: 0.78rem; }
+      .container { padding: 10px; }
+      .card { padding: 14px; border-radius: 14px; }
+      .weather-grid { gap: 6px; }
+      .w-box { padding: 8px 4px; }
+      .price-row { grid-template-columns: 1fr; }
+      .p-cell { display: grid; grid-template-columns: 1fr 1fr; align-items: center; text-align: left; }
+      .p-cell strong { text-align: right; }
+      .ai-controls { display: grid !important; grid-template-columns: auto 1fr auto; }
+      .ai-controls .btn { padding-inline: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">🌾</div>
+      <div>
+        <h1>KrishiSetu</h1>
+        <p>કૃષિ સેતુ · कृषि सेतु · Gujarat Farmer Guide</p>
+      </div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language Switch">
+      <button type="button" class="lang-btn active" data-lang="gu" onclick="setLang('gu')">ગુજરાતી</button>
+      <button type="button" class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<a href="tel:18001801551" class="helpline" id="helplineText"></a>
+
+<nav class="desktop-nav">
+  <button type="button" class="nav-tab active" data-tab="home" onclick="switchTab('home')">🏠 <span data-i18n="navHome"></span></button>
+  <button type="button" class="nav-tab" data-tab="farm" onclick="switchTab('farm')">🌱 <span data-i18n="navFarm"></span></button>
+  <button type="button" class="nav-tab" data-tab="mandi" onclick="switchTab('mandi')">📊 <span data-i18n="navMandi"></span></button>
+  <button type="button" class="nav-tab" data-tab="schemes" onclick="switchTab('schemes')">🏛️ <span data-i18n="navSchemes"></span></button>
+  <button type="button" class="nav-tab" data-tab="ai" onclick="switchTab('ai')">🎤 <span data-i18n="navAi"></span></button>
+</nav>
+
+<main class="container">
+
+  <!-- 1. HOME TAB -->
+  <section id="tab-home" class="page-section active">
+    <div class="card weather-card">
+      <div class="weather-top">
+        <div>
+          <div id="weatherLoc" style="font-weight:800; font-size:1.05rem;"></div>
+          <div class="temp-big" id="weatherTemp">--°C</div>
+          <div class="live-pill" id="weatherSource">Live Weather</div>
+        </div>
+        <div style="font-size:3.2rem;" id="weatherIcon">🌡️</div>
+      </div>
+      <div class="weather-grid">
+        <div class="w-box"><strong id="wHumidity">--%</strong><span data-i18n="lblHumidity"></span></div>
+        <div class="w-box"><strong id="wWind">-- km/h</strong><span data-i18n="lblWind"></span></div>
+        <div class="w-box"><strong id="wRain">--%</strong><span data-i18n="lblRain"></span></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-listen" onclick="speakWeather()">🔊 <span data-i18n="btnListen"></span></button>
+        <button type="button" class="btn btn-stop" onclick="stopSpeaking()">⏹ <span data-i18n="btnStop"></span></button>
+        <button type="button" class="btn btn-light" onclick="fetchLiveWeatherForPlace()">🔄 <span data-i18n="btnRefreshWeather"></span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📍 <span data-i18n="selectDistrict"></span></div>
+      <div class="chip-row" id="districtChips"></div>
+
+      <label class="field-lbl" for="villageSelect" data-i18n="selectVillage" style="margin-top:8px;"></label>
+      <select id="villageSelect" onchange="onVillageChange()"></select>
+      <div id="villageHighlight" style="font-size:0.9rem; color:var(--green-dark); font-weight:700; margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ <span data-i18n="quickActions"></span></div>
+      <div class="quick-grid">
+        <button type="button" class="quick-tile" onclick="switchTab('farm')">
+          <span class="q-ico">🌱</span>
+          <span data-i18n="navFarm"></span>
+        </button>
+        <button type="button" class="quick-tile" onclick="switchTab('mandi')">
+          <span class="q-ico">📊</span>
+          <span data-i18n="navMandi"></span>
+        </button>
+        <button type="button" class="quick-tile" onclick="switchTab('ai')">
+          <span class="q-ico">🎤</span>
+          <span data-i18n="navAi"></span>
+        </button>
+        <button type="button" class="quick-tile" onclick="switchTab('schemes')">
+          <span class="q-ico">🏛️</span>
+          <span data-i18n="navSchemes"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚜 <span data-i18n="todayFarm"></span></div>
+      <div id="homeAlerts"></div>
+    </div>
+  </section>
+
+  <!-- 2. HOW TO FARM TAB -->
+  <section id="tab-farm" class="page-section">
+    <div class="card">
+      <div class="card-title">🌱 <span data-i18n="farmTitle"></span></div>
+      <div class="form-grid">
+        <div>
+          <label class="field-lbl" for="farmDistrict" data-i18n="lblDistVillage"></label>
+          <select id="farmDistrict" onchange="syncDistrictFromFarm()"></select>
+        </div>
+
+        <div>
+          <label class="field-lbl" for="farmVillage" data-i18n="selectVillage"></label>
+          <select id="farmVillage" onchange="syncVillageFromFarm()"></select>
+        </div>
+
+        <div>
+          <label class="field-lbl" for="farmSoil" data-i18n="lblSoil"></label>
+          <select id="farmSoil" onchange="suggestCropsForSoil()">
+            <option value="goradu">ગોરાડુ / રેતાળ (Goradu / Sandy Loam)</option>
+            <option value="black">કાળી જમીન (Black Cotton Soil)</option>
+            <option value="alluvial">કાંપની ફળદ્રુપ જમીન (Alluvial Soil)</option>
+            <option value="saline">ક્ષારવાળી / ભાલ જમીન (Saline / Bhal Land)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-lbl" for="farmCrop" data-i18n="lblCrop"></label>
+          <select id="farmCrop" onchange="updateFarmPlan()">
+            <option value="cumin">જીરું (Cumin / Jeera)</option>
+            <option value="castor">એરંડા (Castor / Divela)</option>
+            <option value="potato">બટાકા (Potato – Deesa / Banaskantha)</option>
+            <option value="cotton">કપાસ (Bt Cotton)</option>
+            <option value="groundnut">મગફળી (Groundnut)</option>
+            <option value="wheat">ઘઉં (Wheat – GW 496 / Lok-1)</option>
+          </select>
+        </div>
+
+        <div class="full-span" style="grid-column: 1 / -1;">
+          <label class="field-lbl" for="farmArea" data-i18n="lblArea"></label>
+          <div class="area-row">
+            <input type="number" id="farmArea" value="5" min="0.5" step="0.5" oninput="updateFarmPlan()" />
+            <select id="farmUnit" aria-label="Area Unit" onchange="updateFarmPlan()">
+              <option value="vigha">વીઘા (Vigha)</option>
+              <option value="hectare">હેક્ટર (Hectare)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="soilCropHint" style="margin-top:10px; padding:10px; background:var(--green-light); border-radius:10px; font-weight:700; color:var(--green-dark); font-size:0.9rem;"></div>
+    </div>
+
+    <div class="card" id="farmPlanCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <h3 id="planHeader" style="color:var(--green-dark); font-size:1.15rem;"></h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-listen" onclick="speakFarmPlan()">🔊 <span data-i18n="btnListen"></span></button>
+          <button type="button" class="btn btn-stop" onclick="stopSpeaking()">⏹</button>
+          <button type="button" class="btn btn-wa" onclick="shareFarmWhatsApp()">📲 WhatsApp</button>
+        </div>
+      </div>
+      <div class="plan-grid" id="farmPlanDetails"></div>
+    </div>
+  </section>
+
+  <!-- 3. APMC MANDI TAB -->
+  <section id="tab-mandi" class="page-section">
+    <div class="card">
+      <div class="card-title">
+        <span>📊 <span data-i18n="mandiTitle"></span></span>
+        <a href="https://enam.gov.in/dashboard/live_price" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="padding:6px 12px; font-size:0.84rem;">🌐 e-NAM Live Board</a>
+      </div>
+
+      <div class="chip-row" id="apmcYardChips"></div>
+
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div>
+          <label class="field-lbl" for="mandiCropFilter" data-i18n="filterCrop"></label>
+          <select id="mandiCropFilter" onchange="renderMandi()">
+            <option value="all">બધા પાક (All Crops)</option>
+            <option value="cumin">જીરું (Cumin / Jeera)</option>
+            <option value="castor">એરંડા (Castor)</option>
+            <option value="cotton">કપાસ (Cotton)</option>
+            <option value="groundnut">મગફળી (Groundnut)</option>
+            <option value="potato">બટાકા (Potato)</option>
+            <option value="wheat">ઘઉં (Wheat)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-lbl" for="mandiYardFilter" data-i18n="filterApmc"></label>
+          <select id="mandiYardFilter" onchange="onYardSelectChange()">
+            <option value="all">બધા APMC (All Gujarat APMCs)</option>
+            <option value="Palanpur">પાલનપુર APMC (Banaskantha)</option>
+            <option value="Tharad">થરાદ APMC (Banaskantha)</option>
+            <option value="Patan">પાટણ APMC (Patan)</option>
+            <option value="Rajkot">રાજકોટ APMC (Rajkot)</option>
+            <option value="Unjha">ઊંઝા APMC (Patan / Mehsana)</option>
+            <option value="Deesa">ડીસા APMC (Banaskantha)</option>
+            <option value="Gondal">ગોંડલ APMC (Rajkot)</option>
+          </select>
+        </div>
+      </div>
+      <div id="mandiList"></div>
+    </div>
+  </section>
+
+  <!-- 4. GOVT SCHEMES TAB -->
+  <section id="tab-schemes" class="page-section">
+    <div class="card">
+      <div class="card-title">🏛️ <span data-i18n="schemesTitle"></span></div>
+      <div id="schemesList"></div>
+    </div>
+  </section>
+
+  <!-- 5. AI ASSISTANT TAB -->
+  <section id="tab-ai" class="page-section">
+    <div class="card">
+      <div class="card-title">🎤 <span data-i18n="aiTitle"></span></div>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;" data-i18n="aiSub"></p>
+
+      <div class="chip-row" style="flex-wrap:wrap;">
+        <button type="button" class="chip" onclick="askPreset('cumin')">🌿 જીરામાં ચરમી અને સુકારો</button>
+        <button type="button" class="chip" onclick="askPreset('cotton')">🐛 કપાસ ગુલાબી ઈયળ અને પાન લાલ</button>
+        <button type="button" class="chip" onclick="askPreset('potato')">🥔 ડીસા બટાકા સુકારો અને ખાતર</button>
+        <button type="button" class="chip" onclick="askPreset('chem_harm')">☣️ કેમિકલ/દવાથી પાક બળી જાય તો ઉપાય</button>
+        <button type="button" class="chip" onclick="askPreset('drip')">💧 ટપક સિંચાઈ (GGRC)</button>
+        <button type="button" class="chip" onclick="askPreset('pmkisan')">💰 PM-KISAN & iKhedut</button>
+      </div>
+
+      <div class="ai-controls" style="display:flex; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-green" onclick="startVoiceInput()">🎤 <span data-i18n="btnSpeak"></span></button>
+        <input type="text" id="aiInput" placeholder="તમારો પ્રશ્ન લખો..." onkeydown="if(event.key==='Enter') handleAiQuery()" />
+        <button type="button" class="btn btn-listen" onclick="handleAiQuery()">➡️</button>
+      </div>
+      <div id="voiceStatus" class="voice-status"></div>
+
+      <div class="chat-box" id="aiResponseBox">
+        <strong style="color:var(--green-dark);">🌾 KrishiSetu AI:</strong>
+        <p id="aiAnswerText" style="margin-top:6px; white-space:pre-line;"></p>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-listen" onclick="speakAiAnswer()">🔊 <span data-i18n="btnListen"></span></button>
+          <button type="button" class="btn btn-stop" onclick="stopSpeaking()">⏹</button>
+          <button type="button" class="btn btn-wa" onclick="shareAiWhatsApp()">📲 WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button type="button" class="b-tab active" data-tab="home" onclick="switchTab('home')"><span class="ico">🏠</span><span data-i18n="navHome"></span></button>
+  <button type="button" class="b-tab" data-tab="farm" onclick="switchTab('farm')"><span class="ico">🌱</span><span data-i18n="navFarm"></span></button>
+  <button type="button" class="b-tab" data-tab="mandi" onclick="switchTab('mandi')"><span class="ico">📊</span><span data-i18n="navMandi"></span></button>
+  <button type="button" class="b-tab" data-tab="schemes" onclick="switchTab('schemes')"><span class="ico">🏛️</span><span data-i18n="navSchemes"></span></button>
+  <button type="button" class="b-tab" data-tab="ai" onclick="switchTab('ai')"><span class="ico">🎤</span><span data-i18n="navAi"></span></button>
+</nav>
+
+<script>
+  let currentLang = 'gu';
+  let selectedDistrict = 'patan';
+  let selectedVillageKey = 'patan_city';
+  let availableVoices = [];
+  let currentWeather = { temp: 25, humidity: 36, wind: 11, rain: 5, icon: '☀️', isLive: false };
+
+  const UI_TEXT = {
+    gu: {
+      helpline: "📞 કિસાન હેલ્પલાઇન: 1800-180-1551 (કૉલ કરવા ટચ કરો)",
+      navHome: "હોમ", navFarm: "ખેતી કેવી રીતે", navMandi: "APMC મંડી", navSchemes: "યોજના", navAi: "AI સલાહ",
+      btnListen: "સાંભળો", btnStop: "બંધ કરો", btnRefreshWeather: "લાઇવ તાપમાન",
+      lblHumidity: "ભેજ", lblWind: "પવન", lblRain: "વરસાદ",
+      selectDistrict: "તમારો જિલ્લો અને ગામ/શહેર પસંદ કરો (ગુજરાત)",
+      selectVillage: "ગામ / શહેર પસંદ કરો (Village / Town)",
+      quickActions: "ઝડપી સેવાઓ", todayFarm: "આજની ખેતી સલાહ",
+      farmTitle: "ખેતી માર્ગદર્શિકા (બિયારણ, ખાતર, રોગ, જીવાત, કેમિકલ નુકસાન અને પિયત)",
+      lblDistVillage: "1. જિલ્લો", lblSoil: "2. જમીનનો પ્રકાર",
+      lblCrop: "3. પાક પસંદ કરો", lblArea: "4. વાવેતર વિસ્તાર",
+      mandiTitle: "ગુજરાત APMC મંડી હરાજી ભાવ અને બોર્ડ લિંક",
+      filterCrop: "પાક પસંદ કરો", filterApmc: "APMC માર્કેટ યાર્ડ",
+      schemesTitle: "સરકારી ખેડૂત સહાય યોજનાઓ",
+      aiTitle: "KrishiSetu AI ખેતી સલાહકાર",
+      aiSub: "રોગ, જીવાત અથવા કેમિકલ નુકસાન વિશે પ્રશ્ન પસંદ કરો અથવા માઇક દબાવીને પૂછો:",
+      btnSpeak: "બોલો",
+      aiWelcome: "નમસ્તે ખેડૂત ભાઈ! પાટણ, બનાસકાંઠા કે ગુજરાતના કોઈપણ પાકના રોગ, જીવાત, કેમિકલ નુકસાન અથવા APMC ભાવ વિશે પૂછો."
+    },
+    hi: {
+      helpline: "📞 किसान हेल्पलाइन: 1800-180-1551 (कॉल करने के लिए दबाएं)",
+      navHome: "होम", navFarm: "खेती कैसे करें", navMandi: "APMC मंडी", navSchemes: "योजनाएं", navAi: "AI सलाह",
+      btnListen: "सुनें", btnStop: "रोकें", btnRefreshWeather: "लाइव तापमान",
+      lblHumidity: "नमी", lblWind: "हवा", lblRain: "बारिश",
+      selectDistrict: "अपना जिला और गांव/शहर चुनें (गुजरात)",
+      selectVillage: "गांव / शहर चुनें (Village / Town)",
+      quickActions: "त्वरित सेवाएं", todayFarm: "आज की खेती सलाह",
+      farmTitle: "खेती मार्गदर्शिका (बीज, खाद, रोग, कीट, केमिकल नुकसान और सिंचाई)",
+      lblDistVillage: "1. जिला", lblSoil: "2. मिट्टी का प्रकार",
+      lblCrop: "3. फसल चुनें", lblArea: "4. बुवाई क्षेत्रफल",
+      mandiTitle: "गुजरात APMC मंडी नीलामी भाव और बोर्ड लिंक",
+      filterCrop: "फसल चुनें", filterApmc: "APMC मार्केट यार्ड",
+      schemesTitle: "सरकारी किसान कल्याण योजनाएं",
+      aiTitle: "KrishiSetu AI कृषि सलाहकार",
+      aiSub: "रोग, कीट या केमिकल नुकसान का प्रश्न चुनें या माइक दबाकर पूछें:",
+      btnSpeak: "बोलें",
+      aiWelcome: "नमस्ते किसान भाई! पाटन, बनासकांठा या गुजरात की किसी भी फसल के रोग, कीट, केमिकल नुकसान या APMC भाव के बारे में पूछें।"
+    },
+    en: {
+      helpline: "📞 Kisan Helpline: 1800-180-1551 (Tap to call)",
+      navHome: "Home", navFarm: "How to Farm", navMandi: "APMC Mandi", navSchemes: "Schemes", navAi: "Ask AI",
+      btnListen: "Listen", btnStop: "Stop", btnRefreshWeather: "Live Temp",
+      lblHumidity: "Humidity", lblWind: "Wind", lblRain: "Rain",
+      selectDistrict: "Select Your District & Village/City (Gujarat)",
+      selectVillage: "Select Village / Town",
+      quickActions: "Quick Actions", todayFarm: "Today on Your Farm",
+      farmTitle: "Complete Farming Guide (Seeds, Fertilizer, Diseases, Pests, Chemical Harm & Irrigation)",
+      lblDistVillage: "1. District", lblSoil: "2. Soil Type",
+      lblCrop: "3. Select Crop", lblArea: "4. Sowing Area",
+      mandiTitle: "Gujarat APMC Mandi Auction Prices & Yard Links",
+      filterCrop: "Filter by Crop", filterApmc: "Filter by APMC Yard",
+      schemesTitle: "Government Farmer Schemes",
+      aiTitle: "KrishiSetu AI Agriculture Advisor",
+      aiSub: "Tap a question on diseases, insects, or chemical damage, or press the mic:",
+      btnSpeak: "Speak",
+      aiWelcome: "Namaste! Ask about crop diseases, insect attacks, chemical damage, or APMC prices across Gujarat."
+    }
+  };
+
+  const DISTRICTS = {
+    patan: {
+      name: { gu: "પાટણ (Patan)", hi: "पाटन (Patan)", en: "Patan" },
+      fallbackTemp: 25,
+      places: {
+        patan_city: { lat: 23.8493, lon: 72.1266, label: { gu: "પાટણ શહેર (Patan)", hi: "पाटन शहर", en: "Patan" } },
+        unjha: { lat: 23.8047, lon: 72.3924, label: { gu: "ઊંઝા (Unjha – જીરું હબ)", hi: "ऊंझा (जीरा हब)", en: "Unjha (Cumin Hub)" } },
+        sami: { lat: 23.6667, lon: 71.7667, label: { gu: "સમી (Sami)", hi: "समी", en: "Sami" } },
+        harij: { lat: 23.6947, lon: 71.8947, label: { gu: "હારીજ (Harij)", hi: "हारिज", en: "Harij" } },
+        chanasma: { lat: 23.7197, lon: 72.1247, label: { gu: "ચાણસ્મા (Chanasma)", hi: "चाणस्मा", en: "Chanasma" } },
+        radhanpur: { lat: 23.8333, lon: 71.6000, label: { gu: "રાધનપુર (Radhanpur)", hi: "राधनपुर", en: "Radhanpur" } },
+        santalpur: { lat: 23.7700, lon: 71.3700, label: { gu: "સાંતલપુર (Santalpur)", hi: "सांतलपुर", en: "Santalpur" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "જીરું અને ઘઉંમાં પિયત માટે આજનું હવામાન અનુકૂળ છે.", hi: "जीरा और गेहूं में सिंचाई के लिए आज मौसम अनुकूल है।", en: "Weather is favorable today for irrigating Cumin and Wheat." } },
+        { type: "yellow", text: { gu: "સવારના ઝાકળને કારણે જીરામાં ચરમી સામે મેન્કોઝેબનો છંટકાવ કરો.", hi: "सुबह की ओस के कारण जीरे में झुलसा रोग से बचाव हेतु मैंकोजेब का छिड़काव करें।", en: "Morning dew alert: Spray Mancozeb to prevent Cumin blight." } },
+        { type: "red", text: { gu: "બપોરે 1 થી 4 વાગ્યા દરમિયાન દવાનો છંટકાવ ટાળવો (પાન બળી શકે).", hi: "दोपहर 1 से 4 बजे के बीच कीटनाशक छिड़काव न करें।", en: "Avoid spraying chemicals between 1 PM and 4 PM." } }
+      ]
+    },
+    banaskantha: {
+      name: { gu: "બનાસકાંઠા (Banaskantha)", hi: "बनासकांठा (Banaskantha)", en: "Banaskantha" },
+      fallbackTemp: 24,
+      places: {
+        deesa: { lat: 24.2586, lon: 72.1769, label: { gu: "ડીસા (Deesa – બટાકા હબ)", hi: "डीसा (आलू हब)", en: "Deesa (Potato Hub)" } },
+        palanpur: { lat: 24.1724, lon: 72.4381, label: { gu: "પાલનપુર (Palanpur)", hi: "पालनपुर", en: "Palanpur" } },
+        tharad: { lat: 24.3958, lon: 71.6272, label: { gu: "થરાદ (Tharad)", hi: "थराद", en: "Tharad" } },
+        dhanera: { lat: 24.5167, lon: 72.0167, label: { gu: "ધાનેરા (Dhanera)", hi: "धानेरा", en: "Dhanera" } },
+        diyorar: { lat: 24.1200, lon: 71.7700, label: { gu: "દિયોદર (Diyodar)", hi: "दियोदर", en: "Diyodar" } },
+        vav: { lat: 24.3500, lon: 71.4000, label: { gu: "વાવ (Vav)", hi: "वाव", en: "Vav" } },
+        bhildi: { lat: 24.3400, lon: 72.0200, label: { gu: "ભીલડી (Bhildi)", hi: "भीलडी", en: "Bhildi" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "ડીસા અને થરાદમાં બટાકામાં ટપક સિંચાઈ માટે ઉત્તમ સમય.", hi: "डीसा और थराद में आलू में ड्रिप सिंचाई के लिए उत्तम समय।", en: "Ideal conditions for drip irrigation in Deesa & Tharad potato fields." } },
+        { type: "yellow", text: { gu: "ઠંડી વધતા બટાકામાં પાછોતરા સુકારા સામે સાવચેતી રાખવી.", hi: "ठंड बढ़ने पर आलू में पछेती झुलसा रोग से सावधानी रखें।", en: "Watch potatoes for late blight during cool nights." } },
+        { type: "red", text: { gu: "વધુ પડતું યુરિયા કે દવા છાંટવાથી પાન બળી શકે છે.", hi: "अधिक यूरिया या दवा छिड़काव से पत्तियां झुलस सकती हैं।", en: "Excess Urea or concentrated sprays can scorch crop leaves." } }
+      ]
+    },
+    mehsana: {
+      name: { gu: "મહેસાણા (Mehsana)", hi: "मेहसाणा (Mehsana)", en: "Mehsana" },
+      fallbackTemp: 26,
+      places: {
+        mehsana_city: { lat: 23.5880, lon: 72.3693, label: { gu: "મહેસાણા શહેર (Mehsana)", hi: "मेहसाणा", en: "Mehsana" } },
+        vijapur: { lat: 23.5600, lon: 72.7500, label: { gu: "વિજાપુર (Vijapur)", hi: "विजापुर", en: "Vijapur" } },
+        visnagar: { lat: 23.6967, lon: 72.5514, label: { gu: "વિસનગર (Visnagar)", hi: "विसनगर", en: "Visnagar" } },
+        kadi: { lat: 23.3000, lon: 72.3333, label: { gu: "કડી (Kadi)", hi: "कडी", en: "Kadi" } },
+        vadnagar: { lat: 23.7900, lon: 72.6300, label: { gu: "વડનગર (Vadnagar)", hi: "वडनगर", en: "Vadnagar" } },
+        becharaji: { lat: 23.5000, lon: 72.0400, label: { gu: "બેચરાજી (Becharaji)", hi: "बेचराजी", en: "Becharaji" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "એરંડાની વીણી અને મંડીમાં વેચાણ માટે સૂકું હવામાન.", hi: "अरंडी की तुड़ाई और मंडी बिक्री के लिए शुष्क मौसम।", en: "Dry weather suitable for Castor picking and APMC transport." } },
+        { type: "yellow", text: { gu: "ઘઉંમાં 21 દિવસે પહેલું પિયત અવશ્ય આપવું.", hi: "गेहूं में 21 दिन पर पहली सिंचाई अवश्य करें।", en: "Give first critical irrigation to Wheat at 21 days." } },
+        { type: "red", text: { gu: "કપાસમાં ગુલાબી ઈયળ માટે ફેરોમોન ટ્રેપ તપાસતા રહો.", hi: "कपास में गुलाबी सुंडी के लिए फेरोमोन ट्रैप की जांच करें।", en: "Monitor pheromone traps for Pink Bollworm in Cotton." } }
+      ]
+    },
+    ahmedabad: {
+      name: { gu: "અમદાવાદ (Ahmedabad)", hi: "अहमदाबाद (Ahmedabad)", en: "Ahmedabad" },
+      fallbackTemp: 27,
+      places: {
+        vastral_ahd: { lat: 23.0080, lon: 72.6460, label: { gu: "વસ્ત્રાલ / પૂર્વ અમદાવાદ (Vastral)", hi: "वस्त्राल / अहमदाबाद", en: "Vastral, Ahmedabad" } },
+        dholka: { lat: 22.7333, lon: 72.4333, label: { gu: "ધોળકા (Dholka – ડાંગર/ઘઉં)", hi: "धोलका", en: "Dholka" } },
+        viramgam: { lat: 23.1200, lon: 72.0500, label: { gu: "વિરમગામ (Viramgam)", hi: "विरमगाम", en: "Viramgam" } },
+        sanand: { lat: 22.9900, lon: 72.3800, label: { gu: "સાણંદ (Sanand)", hi: "साणंद", en: "Sanand" } },
+        dhandhuka: { lat: 22.3700, lon: 71.9800, label: { gu: "ધંધુકા (Dhandhuka – ભાલ)", hi: "धंधुका (भाल)", en: "Dhandhuka (Bhal)" } },
+        detroj: { lat: 23.3800, lon: 72.0700, label: { gu: "દેત્રોજ (Detroj)", hi: "देत्रोज", en: "Detroj" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "ભાલ વિસ્તારમાં બિનપિયત ઘઉંના વાવેતર માટે ભેજ સારો છે.", hi: "भाल क्षेत्र में असिंचित गेहूं के लिए नमी अच्छी है।", en: "Good moisture in Bhal belt for rainfed wheat." } },
+        { type: "yellow", text: { gu: "પવનની ગતિ જોઈ છંટકાવ કરો, દવા ઉડીને બાજુના પાક પર ન જાય.", hi: "हवा देखकर छिड़काव करें ताकि दवा उड़कर अन्य फसल पर न जाए।", en: "Check wind before spraying so spray drift doesn't harm neighboring crops." } },
+        { type: "red", text: { gu: "ક્ષારવાળી જમીનમાં જીપ્સમનો ઉપયોગ કરવો.", hi: "क्षारीय मिट्टी में जिप्सम का प्रयोग करें।", en: "Apply Gypsum in saline soils for better root health." } }
+      ]
+    },
+    rajkot: {
+      name: { gu: "રાજકોટ (Rajkot)", hi: "राजकोट (Rajkot)", en: "Rajkot" },
+      fallbackTemp: 26,
+      places: {
+        rajkot_city: { lat: 22.3039, lon: 70.8022, label: { gu: "રાજકોટ શહેર (Rajkot)", hi: "राजकोट", en: "Rajkot" } },
+        gondal: { lat: 21.9619, lon: 70.7956, label: { gu: "ગોંડલ (Gondal – મગફળી/જીરું)", hi: "गोंडल", en: "Gondal" } },
+        jetpur: { lat: 21.7500, lon: 70.6200, label: { gu: "જેતપુર (Jetpur)", hi: "जेतपुर", en: "Jetpur" } },
+        jasdan: { lat: 22.0333, lon: 71.2000, label: { gu: "જસદણ (Jasdan)", hi: "जसदण", en: "Jasdan" } },
+        dhoraji: { lat: 21.7333, lon: 70.4500, label: { gu: "ધોરાજી (Dhoraji)", hi: "धोराजी", en: "Dhoraji" } },
+        upleta: { lat: 21.7400, lon: 70.2800, label: { gu: "ઉપલેટા (Upleta)", hi: "उपलेटा", en: "Upleta" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "ગોંડલ અને રાજકોટ મંડીમાં મગફળી અને જીરાની આવક માટે અનુકૂળ દિવસ.", hi: "गोंडल और राजकोट मंडी में मूंगफली और जीरे की आवक के लिए अनुकूल दिन।", en: "Good weather for transporting Groundnut and Cumin to Rajkot & Gondal APMCs." } },
+        { type: "yellow", text: { gu: "લસણ અને ડુંગળીમાં થ્રિપ્સ નિયંત્રણ માટે લીમડાનું તેલ છાંટો.", hi: "लहसुन और प्याज में थ्रिप्स नियंत्रण के लिए नीम तेल छिड़कें।", en: "Spray Neem oil to curb thrips in garlic and onion." } },
+        { type: "red", text: { gu: "સંગ્રહ કરેલી મગફળીને ભેજથી બચાવવી.", hi: "भंडारित मूंगफली को नमी से बचाएं।", en: "Keep stored groundnut dry and away from moisture." } }
+      ]
+    },
+    junagadh: {
+      name: { gu: "જૂનાગઢ (Junagadh)", hi: "जूनागढ़ (Junagadh)", en: "Junagadh" },
+      fallbackTemp: 26,
+      places: {
+        junagadh_city: { lat: 21.5222, lon: 70.4579, label: { gu: "જૂનાગઢ શહેર (Junagadh)", hi: "जूनागढ़", en: "Junagadh" } },
+        keshod: { lat: 21.3000, lon: 70.2500, label: { gu: "કેશોદ (Keshod)", hi: "केशोद", en: "Keshod" } },
+        mangrol: { lat: 21.1200, lon: 70.1200, label: { gu: "માંગરોળ (Mangrol)", hi: "मांगरोल", en: "Mangrol" } },
+        vanthali: { lat: 21.4800, lon: 70.3200, label: { gu: "વંથલી (Vanthali)", hi: "वंथली", en: "Vanthali" } }
+      },
+      alerts: [
+        { type: "green", text: { gu: "મગફળી, ચણા અને ઘઉં માટે હવામાન સાનુકૂળ છે.", hi: "मूंगफली, चना और गेहूं के लिए मौसम अनुकूल है।", en: "Favorable weather for groundnut, gram, and wheat." } },
+        { type: "yellow", text: { gu: "ચણામાં પોડ બોરર (ઈયળ) માટે દેખરેખ રાખો.", hi: "चने में फली छेदक की निगरानी करें।", en: "Monitor gram crops for pod borer larvae." } },
+        { type: "red", text: { gu: "બપોરે વધુ તડકામાં છંટકાવ ટાળવો.", hi: "दोपहर की तेज धूप में छिड़काव न करें।", en: "Avoid spraying during peak afternoon sun." } }
+      ]
+    }
+  };
+
+  const CROP_DATA = {
+    cumin: {
+      name: { gu: "જીરું (Cumin – GC-4)", hi: "जीरा (Cumin – GC-4)", en: "Cumin (Jeera – GC-4)" },
+      bestSoils: ["goradu", "alluvial"],
+      seedKgPerHa: 14,
+      fertilizer: {
+        basal: "DAP 65 kg/Ha (15.5 kg/Vigha) + MOP 25 kg/Ha (6 kg/Vigha)",
+        top: "Urea (46% N) 33 kg/Ha (8 kg/Vigha) at 30 days after sowing"
+      },
+      diseases: {
+        gu: "ચરમી (Alternaria Blight: પાન અને ડાળી પર કાળા-ભૂરા ડાઘ, દાણા પાતળા થવા), સુકારો (Fusarium Wilt: છોડ અચાનક પીળો પડી સુકાઈ જવો), ભૂકી છારો (Powdery Mildew).",
+        hi: "झुलसा (पत्तियों और डंठल पर काले-भूरे धब्बे), उकठा (पौधा अचानक पीला होकर सूखना), चूर्णिल आसिता।",
+        en: "Alternaria Blight (dark-brown spots on leaves/stems, shriveled seeds), Fusarium Wilt (sudden yellowing & wilting), Powdery Mildew."
+      },
+      pests: {
+        insects: { gu: "મોલોમશી (Aphids) અને થ્રિપ્સ – રસ ચૂસીને ફૂલ-દાણા ખેરવે છે.", hi: "माहू और थ्रिप्स – रस चूसकर फूल व दाने गिराते हैं।", en: "Aphids & Thrips – suck sap and cause flower/seed drop." },
+        insecticide: "Imidacloprid 17.8% SL (5 ml / 15L) + Mancozeb 75% WP (35g / 15L) for blight",
+        herbicide: "Pendimethalin 30% EC (1 L/Ha pre-emergence within 48 hrs of sowing)"
+      },
+      chemDestruction: {
+        gu: "બપોરના તડકામાં છંટકાવ કે વધુ ડોઝથી કુમળા પાન બળી જાય છે; ખડનાશકની ભૂલથી આખો પાક નાશ પામે છે. બચાવ: માત્ર સવાર-સાંજ છાંટો, ડોઝ માપીને લો અને બળી જાય તો હળવું પિયત + હ્યુમિક એસિડ/સીવીડ આપો.",
+        hi: "तेज धूप में छिड़काव या अधिक मात्रा से कोमल पत्तियां झुलसती हैं; खरपतवारनाशी की गलती से फसल नष्ट हो सकती है। बचाव: सुबह-शाम छिड़काव करें और झुलसने पर हल्की सिंचाई व ह्यूमिक एसिड दें।",
+        en: "Spraying in midday heat or overdosing scorches tender foliage; herbicide mistakes can wipe out the crop. Spray early/late at labeled dose; if scorched, give light irrigation and humic/seaweed tonic."
+      },
+      duration: { gu: "110 થી 120 દિવસ (રવિ પાક)", hi: "110 से 120 दिन (रबी फसल)", en: "110–120 Days (Rabi Season)" },
+      irrigation: { gu: "કુલ 4 થી 5 હળવા પિયત (વાવણી, 10, 30, 55 અને 75 દિવસે).", hi: "कुल 4-5 हल्की सिंचाई (बुवाई, 10, 30, 55 और 75 दिन पर)।", en: "4–5 light irrigations (sowing, 10, 30, 55, and 75 days)." }
+    },
+    castor: {
+      name: { gu: "એરંડા (Castor – GCH-7 / GCH-9)", hi: "अरंडी (Castor – GCH-7)", en: "Castor (Divela – GCH-7)" },
+      bestSoils: ["goradu", "alluvial", "black"],
+      seedKgPerHa: 6,
+      fertilizer: {
+        basal: "DAP 87 kg/Ha (21 kg/Vigha) + Urea 45 kg/Ha + Sulphur 20 kg/Ha",
+        top: "Urea (46% N) 87 kg/Ha (21 kg/Vigha) in 2 splits at 40 & 75 days"
+      },
+      diseases: {
+        gu: "સુકારો (Fusarium Wilt: મૂળ કાળા પડી છોડ સુકાવો), મૂળનો સડો (Root Rot), ગ્રે મોલ્ડ (માળા સડવી).",
+        hi: "उकठा (जड़ें काली होकर पौधा सूखना), जड़ सड़न, ग्रे मोल्ड।",
+        en: "Fusarium Wilt (darkened roots & wilting), Root Rot, Gray Mold on spikes."
+      },
+      pests: {
+        insects: { gu: "ઘોડિયા ઈયળ (Semilooper) – પાન ખાઈને જાળી બનાવે છે; ડોડવા કોરી ખાનાર ઈયળ માળાને નુકસાન કરે છે.", hi: "घोड़ा इल्ली – पत्तियां खाकर जाल बनाती है; फली छेदक दाने खराब करता है।", en: "Semilooper skeletonizes leaves; Capsule Borer damages seed capsules." },
+        insecticide: "Chlorantraniliprole 18.5% SC (6 ml / 15L) or Quinalphos 25% EC (30 ml / 15L)",
+        herbicide: "Pendimethalin 30% EC (1.25 L/Ha before germination)"
+      },
+      chemDestruction: {
+        gu: "નજીકના પાક પર છાંટેલ ખડનાશકનો પવનથી ઉડતો છાંટો એરંડાના પાન વાળીને બગાડે છે. બચાવ: પવનની દિશા જોઈ છાંટો.",
+        hi: "पास की फसल पर छिड़के खरपतवारनाशी की हवा से अरंडी की पत्तियां मुड़कर खराब हो सकती हैं। बचाव: हवा देखकर छिड़काव करें।",
+        en: "Herbicide spray drift from nearby fields warps and damages castor leaves. Avoid spraying in wind."
+      },
+      duration: { gu: "180 થી 210 દિવસ", hi: "180 से 210 दिन", en: "180–210 Days" },
+      irrigation: { gu: "કુલ 6 થી 8 પિયત (15-20 દિવસના અંતરે). ટપક સિંચાઈથી 30% વધુ ઉત્પાદન.", hi: "कुल 6-8 सिंचाई (15-20 दिन के अंतराल पर)।", en: "6–8 irrigations at 15–20 day intervals; drip boosts yield." }
+    },
+    potato: {
+      name: { gu: "બટાકા (Potato – Kufri Pukhraj)", hi: "आलू (Potato – Kufri Pukhraj)", en: "Potato (Kufri Pukhraj)" },
+      bestSoils: ["goradu", "alluvial"],
+      seedKgPerHa: 2500,
+      fertilizer: {
+        basal: "DAP 260 kg/Ha (62 kg/Vigha) + MOP 250 kg/Ha (60 kg/Vigha) + Urea 120 kg/Ha",
+        top: "Urea (46% N) 180 kg/Ha (43 kg/Vigha) at 30 days during earthing up"
+      },
+      diseases: {
+        gu: "પાછોતરો સુકારો (Late Blight: ઠંડી/ભેજમાં પાન પર કાળા-ભૂરા ડાઘ અને બટાકા સડવા), આગોતરો સુકારો (Early Blight), ભીનો સડો (Soft Rot).",
+        hi: "पछेती झुलसा (ठंड व नमी में पत्तियों पर काले-भूरे धब्बे व कंद सड़न), अगेती झुलसा, मुलायम सड़न।",
+        en: "Late Blight (dark water-soaked leaf lesions & tuber rot in cool damp weather), Early Blight, Soft Rot."
+      },
+      pests: {
+        insects: { gu: "મોલોમશી અને સફેદ માખી – વાયરસ ફેલાવે છે; બટાકાની પતંગિયા ઈયળ.", hi: "माहू व सफेद मक्खी – वायरस फैलाते हैं; कंद पतंगा इल्ली।", en: "Aphids & Whitefly (spread viruses); Potato Tuber Moth." },
+        insecticide: "Thiamethoxam 25% WG (5g / 15L) + Cymoxanil 8% + Mancozeb 64% WP (30g / 15L)",
+        herbicide: "Metribuzin 70% WP (500g/Ha pre-emergence)"
+      },
+      chemDestruction: {
+        gu: "મેટ્રિબ્યુઝિન ખડનાશક વધુ પડતું કે મોડું છંટાય તો પાન પીળા પડી બળી જાય છે. બચાવ: વાવણી પછી તરત (ઉગતા પહેલા) ભલામણ મુજબ જ છાંટો.",
+        hi: "मेट्रिब्यूजिन अधिक या देर से डालने पर पत्तियां पीली पड़कर झुलसती हैं। बचाव: अंकुरण से पहले सही मात्रा में छिड़काव करें।",
+        en: "Over-application or late spraying of Metribuzin causes leaf yellowing and burn. Apply strictly pre-emergence at labeled dose."
+      },
+      duration: { gu: "90 થી 105 દિવસ", hi: "90 से 105 दिन", en: "90–105 Days" },
+      irrigation: { gu: "ટપક સિંચાઈ દર 2-3 દિવસે અથવા 8-10 પિયત (7-8 દિવસના અંતરે).", hi: "ड्रिप हर 2-3 दिन में या 8-10 हल्की सिंचाई।", en: "Drip every 2–3 days, or 8–10 furrow irrigations." }
+    },
+    cotton: {
+      name: { gu: "કપાસ (Bt Cotton – BG-II)", hi: "कपास (Bt Cotton – BG-II)", en: "Bt Cotton (BG-II)" },
+      bestSoils: ["black", "alluvial"],
+      seedKgPerHa: 2.25,
+      fertilizer: {
+        basal: "DAP 87 kg/Ha (21 kg/Vigha) + MOP 65 kg/Ha (15.5 kg/Vigha)",
+        top: "Urea (46% N) 260 kg/Ha (62 kg/Vigha) in 3 splits at 30, 60 & 90 days"
+      },
+      diseases: {
+        gu: "પાન લાલ થવા (Leaf Reddening), મૂળનો સડો (Parawilt: બપોરે છોડ અચાનક ઢળી પડવો), સુકારો (Wilt).",
+        hi: "पत्ती लाल होना, पैराविल्ट (दोपहर में पौधे का अचानक मुरझाना), उकठा रोग।",
+        en: "Leaf Reddening, Parawilt (sudden midday wilting), Fusarium Wilt."
+      },
+      pests: {
+        insects: { gu: "ગુલાબી ઈયળ (Pink Bollworm – જીંડવામાં ઘૂસી રૂ અને બીજ ખાય છે), ચૂસિયા અને સફેદ માખી.", hi: "गुलाबी सुंडी (टिंडे में घुसकर कपास व बीज को नुकसान), हरा तेला व सफेद मक्खी।", en: "Pink Bollworm (bores bolls, ruins lint & seed), Jassids & Whitefly." },
+        insecticide: "Profenofos 50% EC (30 ml / 15L) or Emamectin Benzoate 5% SG (8g / 15L)",
+        herbicide: "Quizalofop Ethyl 5% EC (750 ml/Ha post-emergence)"
+      },
+      chemDestruction: {
+        gu: "વારંવાર એક જ કેમિકલ છાંટવાથી જીવાતમાં પ્રતિકારશક્તિ વધે છે. બચાવ: દવા બદલતા રહો અને ભેળસેળ ટાળો.",
+        hi: "एक ही कीटनाशक के बार-बार प्रयोग से कीटों में प्रतिरोधक क्षमता बढ़ती है। बचाव: दवा बदलकर छिड़काव करें।",
+        en: "Repeatedly using the same insecticide class builds pest resistance. Rotate modes of action and avoid random tank mixes."
+      },
+      duration: { gu: "160 થી 180 દિવસ", hi: "160 से 180 दिन", en: "160–180 Days" },
+      irrigation: { gu: "વરસાદ ખેંચાય તો ફૂલ અને જીંડવા સમયે 4 થી 6 પિયત.", hi: "बारिश कम होने पर फूल और टिंडे बनते समय 4-6 सिंचाई।", en: "4–6 supplemental irrigations during flowering and boll set." }
+    },
+    groundnut: {
+      name: { gu: "મગફળી (Groundnut – GG-20)", hi: "मूंगफली (Groundnut – GG-20)", en: "Groundnut (GG-20)" },
+      bestSoils: ["goradu", "black"],
+      seedKgPerHa: 110,
+      fertilizer: {
+        basal: "DAP 55 kg/Ha (13 kg/Vigha) + Gypsum 250 kg/Ha (60 kg/Vigha) at flowering",
+        top: "Ammonium Sulphate 60 kg/Ha (14 kg/Vigha) at 30 days"
+      },
+      diseases: {
+        gu: "ટીક્કા રોગ (Leaf Spot: પાન પર ગોળ કાળા-ભૂરા ટપકાં અને પાન ખરવા), ગેરુ (Rust), કોલર રોટ (Collar Rot).",
+        hi: "टिक्का रोग (पत्तियों पर धब्बे व झड़ना), रतुआ (Rust), कॉलर सड़न।",
+        en: "Tikka Leaf Spot (circular dark spots & defoliation), Rust, Collar Rot."
+      },
+      pests: {
+        insects: { gu: "મુંડા (White Grub – મૂળ ખાઈને આખો છોડ સુકવી નાખે છે), લીલી ઈયળ અને થ્રિપ્સ.", hi: "सफेद लट (जड़ें खाकर पौधा सुखा देती है), हरी इल्ली व थ्रिप्स।", en: "White Grub (chews roots causing plant death), Helicoverpa & Thrips." },
+        insecticide: "Chlorpyrifos 20% EC (seed/soil treatment) + Hexaconazole 5% EC (20 ml / 15L)",
+        herbicide: "Imazethapyr 10% SL (750 ml/Ha at 15–20 days)"
+      },
+      chemDestruction: {
+        gu: "મગફળીમાં ઇમાઝેથાપાયર વધુ ડોઝમાં છંટાય તો પાક થોડા સમય માટે અટકી જાય છે. બચાવ: 15-20 દિવસે નિર્ધારિત ડોઝમાં જ છાંટો.",
+        hi: "इमाजेथापायर की अधिक मात्रा से फसल की बढ़वार कुछ समय रुक सकती है। बचाव: 15-20 दिन पर सही मात्रा में छिड़काव करें।",
+        en: "Overdosing Imazethapyr can cause temporary stunting or yellowing. Apply at 15–20 days strictly at the recommended dose."
+      },
+      duration: { gu: "105 થી 115 દિવસ", hi: "105 से 115 दिन", en: "105–115 Days" },
+      irrigation: { gu: "સોયા બેસતી વખતે અને દાણા ભરાતી વખતે ભેજ જાળવવો.", hi: "सुइयां बनते समय और दाने भरते समय नमी बनाए रखें।", en: "Keep moisture steady at pegging and pod-filling stages." }
+    },
+    wheat: {
+      name: { gu: "ઘઉં (Wheat – GW-496 / Lok-1)", hi: "गेहूं (Wheat – GW-496)", en: "Wheat (GW-496 / Lok-1)" },
+      bestSoils: ["alluvial", "black", "saline"],
+      seedKgPerHa: 125,
+      fertilizer: {
+        basal: "DAP 130 kg/Ha (31 kg/Vigha) + MOP 40 kg/Ha (9.5 kg/Vigha)",
+        top: "Urea (46% N) 130 kg/Ha (31 kg/Vigha) at 21 & 45 days"
+      },
+      diseases: {
+        gu: "ગેરુ (Rust: પાન અને થડ પર લાલ-ભૂરા કે કાળા ફોડલા), કરમિયું / લૂઝ સ્મટ (Loose Smut: કંટી કાળી થવી).",
+        hi: "गेरुआ (पत्तियों पर लाल-भूरे या काले धब्बे), कंडुआ (बालियां काली पड़ना)।",
+        en: "Leaf/Stem Rust (rust-colored or dark pustules), Loose Smut (blackened ears)."
+      },
+      pests: {
+        insects: { gu: "ઉધઈ (Termite – મૂળ અને થડ કાપી છોડ સુકવે છે) અને મોલોમશી (કંટીમાં રસ ચૂસે છે).", hi: "दीमक (जड़ व तना काटकर फसल सुखाती है) और माहू।", en: "Termites (cut roots/stem causing wilting) & Aphids on spikes." },
+        insecticide: "Fipronil 5% SC (25 ml / 15L) + Propiconazole 25% EC (15 ml / 15L)",
+        herbicide: "Metsulfuron Methyl 20% WP (20g/Ha at 25–30 days)"
+      },
+      chemDestruction: {
+        gu: "ઘઉંમાં નિંદામણનાશક મોડું (35-40 દિવસ પછી) છંટાય તો કંટીમાં દાણા ખરાબ થઈ શકે છે. બચાવ: 25-30 દિવસે જ છંટકાવ પૂરો કરો.",
+        hi: "खरपतवारनाशी देरी से (35-40 दिन बाद) डालने पर बालियों में नुकसान हो सकता है। बचाव: 25-30 दिन के भीतर छिड़काव करें।",
+        en: "Late herbicide spraying (after 35–40 days) can deform spikes or grains. Spray within 25–30 days after sowing."
+      },
+      duration: { gu: "115 થી 125 દિવસ", hi: "115 से 125 दिन", en: "115–125 Days" },
+      irrigation: { gu: "કુલ 6 પિયત (વાવણી, 21, 42, 60, 75 અને 90 દિવસે).", hi: "कुल 6 सिंचाई (बुवाई, 21, 42, 60, 75 और 90 दिन पर)।", en: "6 irrigations (sowing, 21, 42, 60, 75, and 90 days)." }
+    }
+  };
+
+  const APMC_YARDS = {
+    Palanpur: { label: { gu: "પાલનપુર APMC", hi: "पालनपुर APMC", en: "Palanpur APMC" }, url: "https://en.krashimitra.com/mandi-prices/gujarat/banaskanth/palanpur-apmc/" },
+    Tharad: { label: { gu: "થરાદ APMC", hi: "थराद APMC", en: "Tharad APMC" }, url: "https://www.khedutbajarbhav.online/market" },
+    Patan: { label: { gu: "પાટણ APMC", hi: "पाटन APMC", en: "Patan APMC" }, url: "https://www.khedutbajarbhav.online/market" },
+    Rajkot: { label: { gu: "રાજકોટ APMC", hi: "राजकोट APMC", en: "Rajkot APMC" }, url: "https://www.apmcrajkot.com/daily_rates" },
+    Unjha: { label: { gu: "ઊંઝા APMC", hi: "ऊंझा APMC", en: "Unjha APMC" }, url: "https://gujaratgoverment.com/mandi-bhav/unjha" },
+    Deesa: { label: { gu: "ડીસા APMC", hi: "डीसा APMC", en: "Deesa APMC" }, url: "https://www.apmcdeesa.com/" },
+    Gondal: { label: { gu: "ગોંડલ APMC", hi: "गोंडल APMC", en: "Gondal APMC" }, url: "https://apmcgondal.scmsolution.in/" }
+  };
+
+  const MANDI_DATA = [
+    { crop: "cumin", cropName: { gu: "જીરું (Cumin / Jeera)", hi: "जीरा", en: "Cumin (Jeera)" }, apmc: "Unjha", apmcName: "ઊંઝા APMC (Patan / Mehsana)", status: "LIVE", liveMann: 4950, lastMann: 4900, minMann: 4450, maxMann: 5505, best: true, refUrl: "https://gujaratgoverment.com/mandi-bhav/unjha" },
+    { crop: "cumin", cropName: { gu: "જીરું (Cumin / Jeera)", hi: "जीरा", en: "Cumin (Jeera)" }, apmc: "Patan", apmcName: "પાટણ APMC (Patan)", status: "LIVE", liveMann: 4880, lastMann: 4830, minMann: 4400, maxMann: 5250, best: false, refUrl: "https://www.khedutbajarbhav.online/market" },
+    { crop: "cumin", cropName: { gu: "જીરું (Cumin / Jeera)", hi: "जीरा", en: "Cumin (Jeera)" }, apmc: "Rajkot", apmcName: "રાજકોટ APMC (Rajkot)", status: "LIVE", liveMann: 4860, lastMann: 4810, minMann: 4350, maxMann: 5180, best: false, refUrl: "https://www.apmcrajkot.com/daily_rates" },
+    { crop: "castor", cropName: { gu: "એરંડા (Castor)", hi: "अरंडी", en: "Castor" }, apmc: "Palanpur", apmcName: "પાલનપુર APMC (Banaskantha)", status: "LIVE", liveMann: 1505, lastMann: 1485, minMann: 1450, maxMann: 1545, best: true, refUrl: "https://en.krashimitra.com/mandi-prices/gujarat/banaskanth/palanpur-apmc/" },
+    { crop: "castor", cropName: { gu: "એરંડા (Castor)", hi: "अरंडी", en: "Castor" }, apmc: "Tharad", apmcName: "થરાદ APMC (Banaskantha)", status: "LIVE", liveMann: 1495, lastMann: 1475, minMann: 1440, maxMann: 1530, best: false, refUrl: "https://www.khedutbajarbhav.online/market" },
+    { crop: "castor", cropName: { gu: "એરંડા (Castor)", hi: "अरंडी", en: "Castor" }, apmc: "Patan", apmcName: "પાટણ APMC (Patan)", status: "CLOSED", liveMann: 1485, lastMann: 1470, minMann: 1450, maxMann: 1515, best: false, refUrl: "https://www.khedutbajarbhav.online/market" },
+    { crop: "castor", cropName: { gu: "એરંડા (Castor)", hi: "अरंडी", en: "Castor" }, apmc: "Deesa", apmcName: "ડીસા APMC (Banaskantha)", status: "LIVE", liveMann: 1510, lastMann: 1540, minMann: 1500, maxMann: 1521, best: true, refUrl: "https://www.apmcdeesa.com/" },
+    { crop: "groundnut", cropName: { gu: "મગફળી (Groundnut)", hi: "मूंगफली", en: "Groundnut" }, apmc: "Rajkot", apmcName: "રાજકોટ APMC (Rajkot)", status: "LIVE", liveMann: 1520, lastMann: 1490, minMann: 1250, maxMann: 1740, best: true, refUrl: "https://www.apmcrajkot.com/daily_rates" },
+    { crop: "groundnut", cropName: { gu: "મગફળી (Groundnut)", hi: "मूंगफली", en: "Groundnut" }, apmc: "Palanpur", apmcName: "પાલનપુર APMC (Banaskantha)", status: "LIVE", liveMann: 1470, lastMann: 1450, minMann: 1220, maxMann: 1620, best: false, refUrl: "https://en.krashimitra.com/mandi-prices/gujarat/banaskanth/palanpur-apmc/" },
+    { crop: "groundnut", cropName: { gu: "મગફળી (Groundnut)", hi: "मूंगफली", en: "Groundnut" }, apmc: "Tharad", apmcName: "થરાદ APMC (Banaskantha)", status: "LIVE", liveMann: 1485, lastMann: 1460, minMann: 1240, maxMann: 1650, best: false, refUrl: "https://www.khedutbajarbhav.online/market" },
+    { crop: "potato", cropName: { gu: "બટાકા (Potato)", hi: "आलू", en: "Potato" }, apmc: "Deesa", apmcName: "ડીસા APMC (Banaskantha)", status: "LIVE", liveMann: 145, lastMann: 160, minMann: 120, maxMann: 160, best: true, refUrl: "https://www.apmcdeesa.com/" },
+    { crop: "potato", cropName: { gu: "બટાકા (Potato)", hi: "आलू", en: "Potato" }, apmc: "Palanpur", apmcName: "પાલનપુર APMC (Banaskantha)", status: "LIVE", liveMann: 140, lastMann: 150, minMann: 115, maxMann: 155, best: false, refUrl: "https://en.krashimitra.com/mandi-prices/gujarat/banaskanth/palanpur-apmc/" },
+    { crop: "wheat", cropName: { gu: "ઘઉં (Wheat)", hi: "गेहूं", en: "Wheat" }, apmc: "Patan", apmcName: "પાટણ APMC (Patan)", status: "LIVE", liveMann: 560, lastMann: 545, minMann: 510, maxMann: 610, best: true, refUrl: "https://www.khedutbajarbhav.online/market" },
+    { crop: "wheat", cropName: { gu: "ઘઉં (Wheat)", hi: "गेहूं", en: "Wheat" }, apmc: "Rajkot", apmcName: "રાજકોટ APMC (Rajkot)", status: "LIVE", liveMann: 575, lastMann: 560, minMann: 525, maxMann: 630, best: true, refUrl: "https://www.apmcrajkot.com/daily_rates" },
+    { crop: "cotton", cropName: { gu: "કપાસ (Cotton)", hi: "कपास", en: "Cotton" }, apmc: "Rajkot", apmcName: "રાજકોટ APMC (Rajkot)", status: "LIVE", liveMann: 1875, lastMann: 1830, minMann: 1740, maxMann: 1990, best: true, refUrl: "https://www.apmcrajkot.com/daily_rates" },
+    { crop: "cotton", cropName: { gu: "કપાસ (Cotton)", hi: "कपास", en: "Cotton" }, apmc: "Gondal", apmcName: "ગોંડલ APMC (Rajkot)", status: "LIVE", liveMann: 1865, lastMann: 1820, minMann: 1751, maxMann: 1981, best: false, refUrl: "https://apmcgondal.scmsolution.in/" }
+  ];
+
+  const SCHEMES_DATA = [
+    {
+      title: { gu: "iKhedut પોર્ટલ – ગુજરાત ખેતીવાડી સહાય", hi: "iKhedut पोर्टल – गुजरात कृषि सहायता", en: "iKhedut Portal – Gujarat Agri Subsidy" },
+      benefit: { gu: "ટ્રેક્ટર, રોટાવેટર, તાડપત્રી, ગોડાઉન અને બિયારણ પર 40%–75% સબસિડી", hi: "ट्रैक्टर, रोटावेटर, तिरपाल, गोदाम और बीज पर 40%–75% सब्सिडी", en: "40%–75% subsidy on tractors, rotavators, tarpaulins, storage & seeds" },
+      eligibility: { gu: "7/12 અને 8-અ ધરાવતા ખાતેદાર ખેડૂતો", hi: "7/12 और 8-A भूमि धारक किसान", en: "Landholding farmers with 7/12 and 8-A records" },
+      url: "https://ikhedut.gujarat.gov.in/"
+    },
+    {
+      title: { gu: "GGRC – ટપક અને ફુવારા સિંચાઈ યોજના", hi: "GGRC – ड्रिप एवं स्प्रिंकलर सिंचाई योजना", en: "GGRC – Drip & Sprinkler Irrigation" },
+      benefit: { gu: "ટપક સિંચાઈ પર 70%–85% સબસિડી (બનાસકાંઠા-પાટણ માટે ખાસ ઉપયોગી)", hi: "ड्रिप सिंचाई पर 70%–85% सब्सिडी", en: "70%–85% subsidy on drip irrigation systems" },
+      eligibility: { gu: "ગુજરાતના નોંધાયેલા ખેડૂતો", hi: "गुजरात के पंजीकृत किसान", en: "Registered farmers in Gujarat" },
+      url: "https://ggrc.co.in/"
+    },
+    {
+      title: { gu: "PM-KISAN સન્માન નિધિ યોજના", hi: "PM-KISAN सम्मान निधि योजना", en: "PM-KISAN Income Support" },
+      benefit: { gu: "દર વર્ષે ₹6,000 સીધા બેંક ખાતામાં (₹2,000 ના 3 હપ્તા)", hi: "प्रति वर्ष ₹6,000 सीधे बैंक खाते में (₹2,000 की 3 किस्तें)", en: "₹6,000/year directly to bank account in 3 installments" },
+      eligibility: { gu: "જમીન ધરાવતા ખેડૂત પરિવાર (e-KYC ફરજિયાત)", hi: "भूमिधर किसान परिवार (e-KYC अनिवार्य)", en: "Landowning farmer families (e-KYC required)" },
+      url: "https://pmkisan.gov.in/"
+    },
+    {
+      title: { gu: "PM-KUSUM સોલર પંપ યોજના", hi: "PM-KUSUM सोलर पंप योजना", en: "PM-KUSUM Solar Pump Scheme" },
+      benefit: { gu: "ખેતરમાં સોલર વોટર પંપ પર 60% સબસિડી", hi: "खेत में सोलर पंप पर 60% सब्सिडी", en: "60% subsidy on solar agricultural water pumps" },
+      eligibility: { gu: "સિંચાઈ માટે કૂવો કે બોરવેલ ધરાવતા ખેડૂતો", hi: "कुआं या बोरवेल वाले किसान", en: "Farmers with an irrigation well or borewell" },
+      url: "https://pmkusum.mnre.gov.in/"
+    }
+  ];
+
+  const AI_KNOWLEDGE = {
+    cumin: {
+      gu: "🌿 જીરામાં ચરમી અને સુકારો:\n• રોગ: ઝાકળમાં ચરમી (પાન કાળા પડવા) અને સુકારો (છોડ સુકાવો).\n• જીવાત: મોલોમશી અને થ્રિપ્સ.\n• ઉપાય: મેન્કોઝેબ 75% WP (35g / 15L) + ઇમિડાક્લોપ્રિડ (5ml / 15L) સવાર/સાંજે છાંટો. વધુ પિયત ટાળો.",
+      hi: "🌿 जीरे में झुलसा और उकठा:\n• रोग: ओस में झुलसा (पत्ते काले पड़ना) और उकठा।\n• कीट: माहू और थ्रिप्स।\n• उपाय: मैंकोजेब 75% WP (35g / 15L) + इमिडाक्लोप्रिड (5ml / 15L) का छिड़काव करें।",
+      en: "🌿 Cumin Blight & Wilt:\n• Diseases: Alternaria blight (dark leaf spots) and Fusarium wilt.\n• Insects: Aphids & Thrips.\n• Control: Spray Mancozeb 75% WP (35g/15L) + Imidacloprid (5ml/15L) in cool hours; avoid over-irrigation."
+    },
+    cotton: {
+      gu: "🐛 કપાસમાં ગુલાબી ઈયળ અને પાન લાલ થવા:\n• જીવાત: ગુલાબી ઈયળ જીંડવામાં ઘૂસી નુકસાન કરે છે.\n• રોગ/નુકસાન: પાન લાલ થવા અને પેરાવિલ્ટ.\n• ઉપાય: ફેરોમોન ટ્રેપ, પ્રોફેનોફોસ (30ml / 15L) અને મેગ્નેશિયમ સલ્ફેટ (150g / 15L) નો છંટકાવ.",
+      hi: "🐛 कपास में गुलाबी सुंडी और पत्ती लाल होना:\n• कीट: गुलाबी सुंडी टिंडे को नुकसान पहुंचाती है।\n• उपाय: फेरोमोन ट्रैप, प्रोफेनोफोस (30ml / 15L) और मैग्नीशियम सल्फेट (150g / 15L) छिड़कें।",
+      en: "🐛 Cotton Pink Bollworm & Leaf Reddening:\n• Pest: Pink bollworm bores bolls.\n• Control: Use pheromone traps, spray Profenofos (30ml/15L), and apply Magnesium Sulphate (150g/15L) for leaf reddening."
+    },
+    potato: {
+      gu: "🥔 ડીસા / બનાસકાંઠા બટાકા:\n• રોગ: પાછોતરો સુકારો (ઠંડીમાં પાન પર કાળા ડાઘ).\n• જીવાત: મોલોમશી, સફેદ માખી.\n• ઉપાય: સાયમોક્સાનીલ + મેન્કોઝેબ (30g / 15L) છાંટો અને વાવણીમાં DAP + MOP યોગ્ય માત્રામાં આપો.",
+      hi: "🥔 डीसा / बनासकांठा आलू:\n• रोग: पछेती झुलसा (ठंड में पत्तियों पर काले धब्बे)।\n• कीट: माहू और सफेद मक्खी।\n• उपाय: साइमोक्सानिल + मैंकोजेब (30g / 15L) का छिड़काव करें।",
+      en: "🥔 Deesa / Banaskantha Potato:\n• Disease: Late blight in cool humid weather.\n• Pests: Aphids & Whitefly.\n• Control: Spray Cymoxanil + Mancozeb (30g/15L) and balance DAP + MOP."
+    },
+    chem_harm: {
+      gu: "☣️ કેમિકલ / દવાથી પાકને નુકસાન થાય તો શું કરવું?\n1. બપોરના તડકામાં કે વધુ ડોઝમાં દવા છાંટવાથી પાન બળી/સુકાઈ જાય છે.\n2. ખડનાશક ઉડીને બીજા પાક પર પડે તો પાન વળી જાય છે.\n3. તરત જ હળવું પિયત આપો, અયોગ્ય દવા બંધ કરો અને નિષ્ણાતની સલાહ લો.",
+      hi: "☣️ केमिकल या दवा से नुकसान होने पर:\n1. तेज धूप या अधिक मात्रा से पत्तियां झुलस सकती हैं।\n2. खरपतवारनाशी उड़ने से अन्य फसल खराब हो सकती है।\n3. तुरंत हल्की सिंचाई करें और गलत छिड़काव रोकें।",
+      en: "☣️ If Chemicals Damage Your Crop:\n1. High heat or overdosing scorches foliage; herbicide drift warps non-target crops.\n2. Stop harmful sprays immediately, give light irrigation, and consult an agronomist."
+    },
+    drip: {
+      gu: "💧 ટપક સિંચાઈ (GGRC): 70%–85% સબસિડી માટે 7/12, આધાર અને બેંક પાસબુક સાથે GGRC પર અરજી કરો.",
+      hi: "💧 ड्रिप सिंचाई (GGRC): 70%–85% सब्सिडी के लिए 7/12, आधार और बैंक पासबुक के साथ आवेदन करें।",
+      en: "💧 Drip Irrigation (GGRC): Apply with 7/12, Aadhaar, and bank passbook for 70%–85% subsidy."
+    },
+    pmkisan: {
+      gu: "💰 PM-KISAN માં વાર્ષિક ₹6,000 મળે છે (e-KYC જરૂરી). ઓજાર અને બિયારણ સહાય માટે iKhedut પોર્ટલ જુઓ.",
+      hi: "💰 PM-KISAN में सालाना ₹6,000 मिलते हैं (e-KYC अनिवार्य)। सब्सिडी के लिए iKhedut पोर्टल देखें।",
+      en: "💰 PM-KISAN provides ₹6,000/year (e-KYC required). Visit iKhedut for equipment subsidies."
+    }
+  };
+
+  function loadVoices() {
+    if ('speechSynthesis' in window) {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+  }
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function speakText(text) {
+    if (!text) return;
+    if (!('speechSynthesis' in window)) {
+      const status = document.getElementById('voiceStatus');
+      if (status) status.innerText = "⚠️ Voice synthesis is not supported in this browser.";
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/\s+/g, ' ').trim();
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    const langCode = { gu: 'gu-IN', hi: 'hi-IN', en: 'en-IN' }[currentLang] || 'gu-IN';
+    utterance.lang = langCode;
+    utterance.rate = 0.92;
+
+    const voices = availableVoices.length ? availableVoices : window.speechSynthesis.getVoices();
+    const exactMatch = voices.find(v => v.lang.toLowerCase() === langCode.toLowerCase());
+    const prefixMatch = voices.find(v => v.lang.toLowerCase().startsWith(currentLang));
+    const indiaFallback = voices.find(v => v.lang.toLowerCase().includes('-in'));
+    if (exactMatch) utterance.voice = exactMatch;
+    else if (prefixMatch) utterance.voice = prefixMatch;
+    else if (indiaFallback) utterance.voice = indiaFallback;
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function getSelectedPlace() {
+    const d = DISTRICTS[selectedDistrict] || DISTRICTS.patan;
+    const placeKeys = Object.keys(d.places);
+    if (!d.places[selectedVillageKey]) {
+      selectedVillageKey = placeKeys[0];
+    }
+    return d.places[selectedVillageKey];
+  }
+
+  function updateWeatherUI() {
+    const place = getSelectedPlace();
+    const dist = DISTRICTS[selectedDistrict];
+    document.getElementById('weatherLoc').innerText = `📍 ${place.label[currentLang]} · ${dist.name[currentLang]}`;
+    document.getElementById('weatherTemp').innerText = `${currentWeather.temp}°C`;
+    document.getElementById('wHumidity').innerText = `${currentWeather.humidity}%`;
+    document.getElementById('wWind').innerText = `${currentWeather.wind} km/h`;
+    document.getElementById('wRain').innerText = `${currentWeather.rain}%`;
+    document.getElementById('weatherIcon').innerText = currentWeather.icon;
+    document.getElementById('weatherSource').innerText = currentWeather.isLive
+      ? ({ gu: "🟢 લાઇવ હવામાન (Open-Meteo)", hi: "🟢 लाइव मौसम", en: "🟢 Live Weather" }[currentLang])
+      : ({ gu: "🌡️ મોસમી સરેરાશ", hi: "🌡️ मौसमी औसत", en: "🌡️ Seasonal Avg" }[currentLang]);
+  }
+
+  async function fetchLiveWeatherForPlace() {
+    const place = getSelectedPlace();
+    const dist = DISTRICTS[selectedDistrict];
+    currentWeather = {
+      temp: dist.fallbackTemp,
+      humidity: 36,
+      wind: 11,
+      rain: 5,
+      icon: '☀️',
+      isLive: false
+    };
+    updateWeatherUI();
+
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FKolkata`;
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+      const cur = data.current;
+      if (cur && typeof cur.temperature_2m === 'number') {
+        const code = cur.weather_code || 0;
+        let icon = '☀️';
+        if (code >= 51) icon = '🌧️';
+        else if (code >= 2) icon = '🌤️';
+
+        let rainChance = 0;
+        if (data.hourly?.precipitation_probability?.length) {
+          const currentHour = cur.time ? cur.time.slice(0, 13) : null;
+          const hourIndex = currentHour
+            ? data.hourly.time.findIndex(time => time.startsWith(currentHour))
+            : -1;
+          rainChance = data.hourly.precipitation_probability[hourIndex >= 0 ? hourIndex : 0] ?? 0;
+        }
+
+        currentWeather = {
+          temp: Math.round(cur.temperature_2m),
+          humidity: cur.relative_humidity_2m ?? 35,
+          wind: Math.round(cur.wind_speed_10m ?? 10),
+          rain: rainChance,
+          icon,
+          isLive: true
+        };
+        updateWeatherUI();
+      }
+    } catch (_) {
+      // Keep fallback values cleanly
+    }
+  }
+
+  function populateDistrictAndVillageDropdowns() {
+    const farmDistSel = document.getElementById('farmDistrict');
+    farmDistSel.innerHTML = '';
+    Object.keys(DISTRICTS).forEach(k => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.innerText = DISTRICTS[k].name[currentLang];
+      if (k === selectedDistrict) opt.selected = true;
+      farmDistSel.appendChild(opt);
+    });
+
+    const d = DISTRICTS[selectedDistrict];
+    const placeKeys = Object.keys(d.places);
+    if (!d.places[selectedVillageKey]) selectedVillageKey = placeKeys[0];
+
+    const homeVilSel = document.getElementById('villageSelect');
+    const farmVilSel = document.getElementById('farmVillage');
+    homeVilSel.innerHTML = '';
+    farmVilSel.innerHTML = '';
+
+    placeKeys.forEach(pk => {
+      const lbl = d.places[pk].label[currentLang];
+      const o1 = document.createElement('option');
+      o1.value = pk;
+      o1.innerText = lbl;
+      if (pk === selectedVillageKey) o1.selected = true;
+
+      const o2 = document.createElement('option');
+      o2.value = pk;
+      o2.innerText = lbl;
+      if (pk === selectedVillageKey) o2.selected = true;
+
+      homeVilSel.appendChild(o1);
+      farmVilSel.appendChild(o2);
+    });
+
+    const allVillageNames = placeKeys.map(pk => d.places[pk].label[currentLang]).join(' · ');
+    document.getElementById('villageHighlight').innerText = allVillageNames;
+  }
+
+  function onVillageChange() {
+    selectedVillageKey = document.getElementById('villageSelect').value;
+    document.getElementById('farmVillage').value = selectedVillageKey;
+    fetchLiveWeatherForPlace();
+    updateFarmPlan();
+  }
+
+  function syncVillageFromFarm() {
+    selectedVillageKey = document.getElementById('farmVillage').value;
+    document.getElementById('villageSelect').value = selectedVillageKey;
+    fetchLiveWeatherForPlace();
+    updateFarmPlan();
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.documentElement.lang = lang;
+
+    const t = UI_TEXT[lang];
+    document.getElementById('helplineText').innerText = t.helpline;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k]) el.innerText = t[k];
+    });
+
+    const aiBox = document.getElementById('aiAnswerText');
+    if (!aiBox.dataset.custom) {
+      aiBox.innerText = t.aiWelcome;
+    }
+
+    renderDistrictChips();
+    populateDistrictAndVillageDropdowns();
+    renderHomeDistrict();
+    updateWeatherUI();
+    suggestCropsForSoil();
+    renderYardChips();
+    renderMandi();
+    renderSchemes();
+  }
+
+  function switchTab(tabId) {
+    stopSpeaking();
+    document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.querySelectorAll('.nav-tab, .b-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderDistrictChips() {
+    const container = document.getElementById('districtChips');
+    container.innerHTML = '';
+    Object.keys(DISTRICTS).forEach(key => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (selectedDistrict === key ? ' active' : '');
+      btn.innerText = DISTRICTS[key].name[currentLang];
+      btn.onclick = () => {
+        selectedDistrict = key;
+        selectedVillageKey = Object.keys(DISTRICTS[key].places)[0];
+        renderDistrictChips();
+        populateDistrictAndVillageDropdowns();
+        renderHomeDistrict();
+        fetchLiveWeatherForPlace();
+        updateFarmPlan();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function syncDistrictFromFarm() {
+    selectedDistrict = document.getElementById('farmDistrict').value;
+    selectedVillageKey = Object.keys(DISTRICTS[selectedDistrict].places)[0];
+    renderDistrictChips();
+    populateDistrictAndVillageDropdowns();
+    renderHomeDistrict();
+    fetchLiveWeatherForPlace();
+    updateFarmPlan();
+  }
+
+  function renderHomeDistrict() {
+    const d = DISTRICTS[selectedDistrict];
+    const alertContainer = document.getElementById('homeAlerts');
+    alertContainer.innerHTML = '';
+    d.alerts.forEach((a, idx) => {
+      const div = document.createElement('div');
+      div.className = `alert-box alert-${a.type}`;
+      const ico = a.type === 'green' ? '🟢' : (a.type === 'yellow' ? '🟡' : '🔴');
+
+      const span = document.createElement('span');
+      span.innerText = `${ico} ${a.text[currentLang]}`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-listen';
+      btn.style.cssText = 'padding:6px 10px; font-size:0.82rem; flex-shrink:0;';
+      btn.innerText = '🔊';
+      btn.onclick = () => speakText(DISTRICTS[selectedDistrict].alerts[idx].text[currentLang]);
+
+      div.appendChild(span);
+      div.appendChild(btn);
+      alertContainer.appendChild(div);
+    });
+  }
+
+  function speakWeather() {
+    const place = getSelectedPlace();
+    const msg = currentLang === 'gu'
+      ? `${place.label.gu} માં તાપમાન ${currentWeather.temp} ડિગ્રી, ભેજ ${currentWeather.humidity} ટકા અને પવન ${currentWeather.wind} કિમી પ્રતિ કલાક છે.`
+      : currentLang === 'hi'
+      ? `${place.label.hi} में तापमान ${currentWeather.temp} डिग्री, नमी ${currentWeather.humidity} प्रतिशत और हवा ${currentWeather.wind} किमी प्रति घंटा है।`
+      : `In ${place.label.en}, temperature is ${currentWeather.temp}°C, humidity ${currentWeather.humidity}%, and wind ${currentWeather.wind} km/h.`;
+    speakText(msg);
+  }
+
+  function suggestCropsForSoil() {
+    const soil = document.getElementById('farmSoil').value;
+    const suitable = Object.keys(CROP_DATA).filter(k => CROP_DATA[k].bestSoils.includes(soil));
+    const names = suitable.map(k => CROP_DATA[k].name[currentLang]).join(', ');
+    const prefix = {
+      gu: '✅ આ જમીન માટે યોગ્ય પાકો: ',
+      hi: '✅ इस मिट्टी के लिए उपयुक्त फसलें: ',
+      en: '✅ Recommended crops for this soil: '
+    }[currentLang];
+    document.getElementById('soilCropHint').innerText = prefix + names;
+
+    const cropSelect = document.getElementById('farmCrop');
+    if (suitable.length && !suitable.includes(cropSelect.value)) {
+      cropSelect.value = suitable[0];
+    }
+    updateFarmPlan();
+  }
+
+  function updateFarmPlan() {
+    const cropKey = document.getElementById('farmCrop').value;
+    const areaVal = Math.max(0.5, parseFloat(document.getElementById('farmArea').value) || 1);
+    const unit = document.getElementById('farmUnit').value;
+    const crop = CROP_DATA[cropKey];
+    const place = getSelectedPlace();
+
+    const hectares = unit === 'hectare' ? areaVal : (areaVal / 4.2);
+    const totalSeeds = (crop.seedKgPerHa * hectares).toFixed(2);
+    const unitLabel = unit === 'vigha'
+      ? ({ gu: 'વીઘા', hi: 'बीघा', en: 'Vigha' }[currentLang])
+      : ({ gu: 'હેક્ટર', hi: 'हेक्टेयर', en: 'Hectare' }[currentLang]);
+
+    document.getElementById('planHeader').innerText = `${crop.name[currentLang]} – ${areaVal} ${unitLabel} (${place.label[currentLang]})`;
+
+    const scaleText = {
+      gu: `(${hectares.toFixed(2)} હેક્ટર મુજબ)`,
+      hi: `(${hectares.toFixed(2)} हेक्टेयर अनुसार)`,
+      en: `(for ${hectares.toFixed(2)} Ha)`
+    }[currentLang];
+
+    document.getElementById('farmPlanDetails').innerHTML = `
+      <div class="info-block">
+        <h4>🌱 ${currentLang === 'gu' ? 'બિયારણનો જથ્થો (Seed Qty)' : currentLang === 'hi' ? 'बीज की मात्रा' : 'Seed Quantity'}</h4>
+        <p><strong style="font-size:1.15rem; color:var(--green-dark);">${totalSeeds} kg</strong> ${scaleText}</p>
+      </div>
+      <div class="info-block fert">
+        <h4>🧪 ${currentLang === 'gu' ? 'ખાતરના ગ્રેડ અને જથ્થો' : currentLang === 'hi' ? 'खाद के ग्रेड और मात्रा' : 'Fertilizer Grades & Qty'}</h4>
+        <ul>
+          <li><strong>Basal:</strong> ${crop.fertilizer.basal}</li>
+          <li><strong>Top Dressing:</strong> ${crop.fertilizer.top}</li>
+        </ul>
+      </div>
+      <div class="info-block disease">
+        <h4>🦠 ${currentLang === 'gu' ? 'પાકના રોગ (Diseases)' : currentLang === 'hi' ? 'फसल के रोग (Diseases)' : 'Crop Diseases'}</h4>
+        <p>${crop.diseases[currentLang]}</p>
+      </div>
+      <div class="info-block pest">
+        <h4>🐛 ${currentLang === 'gu' ? 'જીવાત અને દવા / નિંદામણનાશક' : currentLang === 'hi' ? 'कीट और दवा / खरपतवारनाशी' : 'Insects & Control Chemicals'}</h4>
+        <ul>
+          <li><strong>${currentLang === 'gu' ? 'જીવાત' : currentLang === 'hi' ? 'कीट' : 'Insects'}:</strong> ${crop.pests.insects[currentLang]}</li>
+          <li><strong>${currentLang === 'gu' ? 'દવા' : currentLang === 'hi' ? 'दवा' : 'Insecticide/Fungicide'}:</strong> ${crop.pests.insecticide}</li>
+          <li><strong>${currentLang === 'gu' ? 'નિંદામણનાશક' : currentLang === 'hi' ? 'खरपतवारनाशी' : 'Herbicide'}:</strong> ${crop.pests.herbicide}</li>
+        </ul>
+      </div>
+      <div class="info-block water">
+        <h4>💧 ${currentLang === 'gu' ? 'સમયગાળો અને પિયત' : currentLang === 'hi' ? 'अवधि और सिंचाई' : 'Duration & Irrigation'}</h4>
+        <p><strong>${currentLang === 'gu' ? 'સમયગાળો' : currentLang === 'hi' ? 'अवधि' : 'Duration'}:</strong> ${crop.duration[currentLang]}</p>
+        <p style="margin-top:6px;"><strong>${currentLang === 'gu' ? 'પિયત' : currentLang === 'hi' ? 'सिंचाई' : 'Irrigation'}:</strong> ${crop.irrigation[currentLang]}</p>
+      </div>
+      <div class="info-block chem-harm full-span">
+        <h4>☣️ ${currentLang === 'gu' ? 'જીવાત અને કેમિકલથી થતું નુકસાન તથા બચાવ' : currentLang === 'hi' ? 'कीट व केमिकल से नुकसान और बचाव' : 'Insect & Chemical Damage + Recovery'}</h4>
+        <p>${crop.chemDestruction[currentLang]}</p>
+      </div>
+    `;
+  }
+
+  function speakFarmPlan() {
+    const header = document.getElementById('planHeader').innerText;
+    const body = document.getElementById('farmPlanDetails').innerText;
+    speakText(`${header}. ${body}`);
+  }
+
+  function shareFarmWhatsApp() {
+    const text = `🌾 KrishiSetu\n${document.getElementById('planHeader').innerText}\n\n${document.getElementById('farmPlanDetails').innerText}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  }
+
+  function renderYardChips() {
+    const container = document.getElementById('apmcYardChips');
+    const selectedYard = document.getElementById('mandiYardFilter').value;
+    container.innerHTML = '';
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'chip' + (selectedYard === 'all' ? ' active' : '');
+    allBtn.innerText = { gu: 'બધા APMC', hi: 'सभी APMC', en: 'All APMCs' }[currentLang];
+    allBtn.onclick = () => {
+      document.getElementById('mandiYardFilter').value = 'all';
+      renderYardChips();
+      renderMandi();
+    };
+    container.appendChild(allBtn);
+
+    Object.keys(APMC_YARDS).forEach(yardKey => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (selectedYard === yardKey ? ' active' : '');
+      btn.innerText = APMC_YARDS[yardKey].label[currentLang];
+      btn.onclick = () => {
+        document.getElementById('mandiYardFilter').value = yardKey;
+        renderYardChips();
+        renderMandi();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function onYardSelectChange() {
+    renderYardChips();
+    renderMandi();
+  }
+
+  function renderMandi() {
+    const cropF = document.getElementById('mandiCropFilter').value;
+    const yardF = document.getElementById('mandiYardFilter').value;
+    const container = document.getElementById('mandiList');
+    container.innerHTML = '';
+
+    const filtered = MANDI_DATA.filter(item =>
+      (cropF === 'all' || item.crop === cropF) &&
+      (yardF === 'all' || item.apmc === yardF)
+    );
+
+    if (!filtered.length) {
+      const yardInfo = APMC_YARDS[yardF];
+      container.innerHTML = `
+        <div class="mandi-card">
+          <p style="font-weight:700; margin-bottom:8px;">${yardInfo ? yardInfo.label[currentLang] : yardF} – ${currentLang === 'gu' ? 'આ પાક માટે સીધી બોર્ડ લિંક જુઓ:' : 'Check official auction board:'}</p>
+          ${yardInfo ? `<a href="${yardInfo.url}" target="_blank" rel="noopener noreferrer" class="btn btn-green">📊 ${yardInfo.label[currentLang]} Board</a>` : ''}
+        </div>`;
+      return;
+    }
+
+    filtered.forEach(m => {
+      const diff = m.liveMann - m.lastMann;
+      const trend = diff >= 0 ? `▲ +₹${diff}` : `▼ -₹${Math.abs(diff)}`;
+      const trendColor = diff >= 0 ? '#15803d' : '#b91c1c';
+      const quintalRate = m.liveMann * 5;
+
+      const card = document.createElement('div');
+      card.className = 'mandi-card' + (m.best ? ' best' : '');
+
+      const voiceLine = currentLang === 'gu'
+        ? `${m.apmcName} માં ${m.cropName.gu} નો ભાવ 20 કિલોના ${m.liveMann} રૂપિયા છે. છેલ્લી હરાજીમાં ₹${m.lastMann} હતો.`
+        : currentLang === 'hi'
+        ? `${m.apmcName} में ${m.cropName.hi} का भाव 20 किलो का ${m.liveMann} रुपये है। पिछली नीलामी में ₹${m.lastMann} था।`
+        : `${m.apmcName} ${m.cropName.en} price is ₹${m.liveMann} per 20 kg vs ₹${m.lastMann} in the previous auction.`;
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <div>
+            <strong style="font-size:1.05rem;">${m.cropName[currentLang]}</strong> – <span style="font-weight:700; color:var(--green-dark);">${m.apmcName}</span>
+          </div>
+          <div>
+            <span class="badge ${m.status === 'LIVE' ? 'badge-live' : 'badge-closed'}">${m.status === 'LIVE' ? '🔴 LIVE' : '⚪ LAST'}</span>
+            ${m.best ? '<span class="badge badge-best">⭐ Best</span>' : ''}
+          </div>
+        </div>
+        <div class="price-row">
+          <div class="p-cell">
+            <span>20 kg</span>
+            <strong>₹${m.liveMann}</strong>
+            <span style="color:${trendColor}; font-weight:800; font-size:0.8rem;">${trend} (Last ₹${m.lastMann})</span>
+          </div>
+          <div class="p-cell">
+            <span>100 kg</span>
+            <strong>₹${quintalRate}</strong>
+            <span style="font-size:0.78rem;">Quintal</span>
+          </div>
+          <div class="p-cell">
+            <span>Min–Max</span>
+            <strong>₹${m.minMann}–${m.maxMann}</strong>
+            <span style="font-size:0.78rem;">20 kg</span>
+          </div>
+        </div>
+      `;
+
+      const actionRow = document.createElement('div');
+      actionRow.style.cssText = 'margin-top:8px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;';
+
+      const listenBtn = document.createElement('button');
+      listenBtn.type = 'button';
+      listenBtn.className = 'btn btn-listen';
+      listenBtn.style.cssText = 'padding:6px 12px; font-size:0.85rem;';
+      listenBtn.innerText = `🔊 ${UI_TEXT[currentLang].btnListen}`;
+      listenBtn.onclick = () => speakText(voiceLine);
+
+      const portalLink = document.createElement('a');
+      portalLink.href = m.refUrl;
+      portalLink.target = '_blank';
+      portalLink.rel = 'noopener noreferrer';
+      portalLink.className = 'btn btn-green';
+      portalLink.style.cssText = 'padding:6px 12px; font-size:0.85rem;';
+      portalLink.innerText = `📊 ${APMC_YARDS[m.apmc]?.label[currentLang] || m.apmc} Board`;
+
+      actionRow.appendChild(listenBtn);
+      actionRow.appendChild(portalLink);
+      card.appendChild(actionRow);
+      container.appendChild(card);
+    });
+  }
+
+  function renderSchemes() {
+    const container = document.getElementById('schemesList');
+    container.innerHTML = '';
+    SCHEMES_DATA.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'mandi-card';
+
+      const titleEl = document.createElement('h4');
+      titleEl.style.cssText = 'color:var(--green-dark); font-size:1.05rem; margin-bottom:6px;';
+      titleEl.innerText = `🏛️ ${s.title[currentLang]}`;
+
+      const benefitEl = document.createElement('p');
+      benefitEl.style.cssText = 'font-weight:700; margin-bottom:4px;';
+      benefitEl.innerText = `✅ ${s.benefit[currentLang]}`;
+
+      const eligEl = document.createElement('p');
+      eligEl.style.cssText = 'font-size:0.88rem; color:var(--muted); margin-bottom:10px;';
+      eligEl.innerText = `👤 ${s.eligibility[currentLang]}`;
+
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; gap:8px; flex-wrap:wrap;';
+
+      const listenBtn = document.createElement('button');
+      listenBtn.type = 'button';
+      listenBtn.className = 'btn btn-listen';
+      listenBtn.innerText = `🔊 ${UI_TEXT[currentLang].btnListen}`;
+      listenBtn.onclick = () => speakText(`${s.title[currentLang]}. ${s.benefit[currentLang]}`);
+
+      const linkEl = document.createElement('a');
+      linkEl.href = s.url;
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+      linkEl.className = 'btn btn-green';
+      linkEl.innerText = '🌐 Official Portal';
+
+      row.appendChild(listenBtn);
+      row.appendChild(linkEl);
+      div.appendChild(titleEl);
+      div.appendChild(benefitEl);
+      div.appendChild(eligEl);
+      div.appendChild(row);
+      container.appendChild(div);
+    });
+  }
+
+  function askPreset(topicKey) {
+    const ans = AI_KNOWLEDGE[topicKey][currentLang];
+    const box = document.getElementById('aiAnswerText');
+    box.dataset.custom = '1';
+    box.innerText = ans;
+    speakText(ans);
+  }
+
+  function handleAiQuery() {
+    const q = document.getElementById('aiInput').value.toLowerCase().trim();
+    if (!q) return;
+
+    if (q.includes('જીર') || q.includes('jeera') || q.includes('cumin') || q.includes('ચરમી') || q.includes('जीरा')) askPreset('cumin');
+    else if (q.includes('કપાસ') || q.includes('cotton') || q.includes('ઈયળ') || q.includes('कपास')) askPreset('cotton');
+    else if (q.includes('બટાકા') || q.includes('potato') || q.includes('ડીસા') || q.includes('deesa') || q.includes('आलू')) askPreset('potato');
+    else if (q.includes('કેમિકલ') || q.includes('chemical') || q.includes('બળી') || q.includes('burn') || q.includes('दवा') || q.includes('केमिकल') || q.includes('રોગ') || q.includes('disease')) askPreset('chem_harm');
+    else if (q.includes('ટપક') || q.includes('drip') || q.includes('ggrc') || q.includes('પિયત') || q.includes('ड्रिप')) askPreset('drip');
+    else if (q.includes('kisan') || q.includes('યોજના') || q.includes('ikhedut') || q.includes('સબસિડી') || q.includes('योजना')) askPreset('pmkisan');
+    else {
+      const fallback = {
+        gu: "🌾 'ખેતી કેવી રીતે' ટેબમાં જિલ્લો, ગામ, જમીન અને પાક પસંદ કરો અથવા 1800-180-1551 પર કૉલ કરો.",
+        hi: "🌾 'खेती कैसे करें' टैब में जिला, गांव, मिट्टी और फसल चुनें या 1800-180-1551 पर कॉल करें।",
+        en: "🌾 Select your district, village, soil, and crop in the How to Farm tab, or call Kisan Helpline 1800-180-1551."
+      }[currentLang];
+      const box = document.getElementById('aiAnswerText');
+      box.dataset.custom = '1';
+      box.innerText = fallback;
+      speakText(fallback);
+    }
+  }
+
+  function speakAiAnswer() {
+    speakText(document.getElementById('aiAnswerText').innerText);
+  }
+
+  function startVoiceInput() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const status = document.getElementById('voiceStatus');
+    if (!SpeechRec) {
+      status.innerText = "⚠️ Speech input not supported in this browser. Type your question instead.";
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = { gu: 'gu-IN', hi: 'hi-IN', en: 'en-IN' }[currentLang] || 'gu-IN';
+    status.innerText = "🎙️ Listening...";
+    rec.start();
+
+    rec.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      document.getElementById('aiInput').value = transcript;
+      status.innerText = "✅ " + transcript;
+      handleAiQuery();
+    };
+    rec.onerror = () => {
+      status.innerText = "⚠️ Could not hear clearly. Please try again.";
+    };
+  }
+
+  function shareAiWhatsApp() {
+    const text = `🌾 KrishiSetu AI\n\n${document.getElementById('aiAnswerText').innerText}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  }
+
+  setLang('gu');
+  fetchLiveWeatherForPlace();
+</script>
+</body>
+</html>
